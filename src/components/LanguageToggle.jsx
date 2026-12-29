@@ -1,27 +1,25 @@
-﻿import { useLanguage } from '../contexts/LanguageContext';
+import { useLanguage } from '../contexts/LanguageContext';
+
+const LANGUAGES = ['es', 'en'];
 
 const LanguageToggle = () => {
-  const { currentLanguage, toggleLanguage } = useLanguage();
-  const isSpanish = currentLanguage === 'es';
+  const { currentLanguage, toggleLanguage, t } = useLanguage();
 
   return (
     <button
       type="button"
       onClick={toggleLanguage}
       className="language-toggle"
-      title={isSpanish ? 'Switch to English' : 'Cambiar a Espanol'}
-      aria-label={isSpanish ? 'Switch to English' : 'Cambiar a Espanol'}
+      aria-label={t('nav.switchLanguage')}
     >
-      <span className="language-toggle__flag" aria-hidden="true">
-        <img
-          src={isSpanish ? '/images/Flag_of_Spain.png' : '/images/Flag_of_the_United_States.png'}
-          alt=""
-          className="language-toggle__flag-img"
-        />
-      </span>
-      <span className="language-toggle__code">
-        {isSpanish ? 'ES' : 'EN'}
-      </span>
+      {LANGUAGES.map((language) => (
+        <span
+          key={language}
+          className={language === currentLanguage ? 'language-toggle__active' : undefined}
+        >
+          {language.toUpperCase()}
+        </span>
+      ))}
     </button>
   );
 };
