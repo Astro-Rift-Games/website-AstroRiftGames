@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { useLanguage } from '../contexts/LanguageContext';
 import LanguageToggle from './LanguageToggle';
+import { scrollToSection } from '../utils/scrollToSection';
 
 function Nav() {
   const [isOpen, setIsOpen] = useState(false);
@@ -10,9 +11,9 @@ function Nav() {
   const { t } = useLanguage();
 
   const menuItems = [
-    { href: '#about', label: t('nav.studio') },
-    { href: '#services', label: t('nav.services') },
     { href: '#projects', label: t('nav.games') },
+    { href: '#services', label: t('nav.services') },
+    { href: '#about', label: t('nav.studio') },
     { href: '#contact', label: t('nav.contact') }
   ];
 
@@ -80,15 +81,9 @@ function Nav() {
   const slashStoreUrl = t('projects.games.slash.storeUrl');
 
   const handleInternalLinkClick = (event, href) => {
-    event.preventDefault();
     setIsOpen(false);
     setActiveSection(href);
-
-    const target = document.querySelector(href);
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth' });
-      window.history.replaceState(null, '', href);
-    }
+    scrollToSection(event, href);
   };
 
   return (
@@ -174,7 +169,9 @@ function Nav() {
             className="mobile-nav-panel__close"
             aria-label={t('nav.closeMenu')}
           >
-            x
+            <svg className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
           </button>
         </div>
 

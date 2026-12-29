@@ -1,18 +1,18 @@
 // src/components/Footer.jsx
 import { useLanguage } from '../contexts/LanguageContext';
+import { CONTACT_EMAIL } from '../constants';
+import { scrollToSection } from '../utils/scrollToSection';
 
 const Footer = () => {
   const { t } = useLanguage();
   const currentYear = new Date().getFullYear();
 
   const internalLinks = [
-    { href: '#about', label: t('nav.studio') },
-    { href: '#services', label: t('nav.services') },
     { href: '#projects', label: t('nav.games') },
+    { href: '#services', label: t('nav.services') },
+    { href: '#about', label: t('nav.studio') },
     { href: '#contact', label: t('nav.contact') }
   ];
-
-  const contactEmail = 'contact@astroriftgames.com';
 
   const socialLinks = [
     {
@@ -32,26 +32,8 @@ const Footer = () => {
     }
   ];
 
-  const handleInternalLinkClick = (event, href) => {
-    event.preventDefault();
-
-    const target = document.querySelector(href);
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth' });
-      window.history.replaceState(null, '', href);
-    }
-  };
-
-  const scrollToTop = (event) => {
-    event.preventDefault();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    window.history.replaceState(null, '', '#hero');
-  };
-
   return (
     <footer className="relative border-t border-white/8 py-8 md:py-10">
-      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-indigo-400/35 to-transparent" aria-hidden="true" />
-
       <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 md:gap-5">
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between md:gap-8">
           <div className="max-w-xl">
@@ -68,7 +50,7 @@ const Footer = () => {
               <span key={item.href} className="inline-flex min-h-10 items-center gap-x-3">
                 <a
                   href={item.href}
-                  onClick={(event) => handleInternalLinkClick(event, item.href)}
+                  onClick={(event) => scrollToSection(event, item.href)}
                   className="text-sm font-semibold tracking-[0.04em] text-gray-100/95 transition-colors duration-200 hover:text-indigo-200 focus-visible:text-indigo-200"
                 >
                   {item.label}
@@ -87,10 +69,10 @@ const Footer = () => {
               {t('footer.contactLabel')}:
             </span>
             <a
-              href={`mailto:${contactEmail}`}
+              href={`mailto:${CONTACT_EMAIL}`}
               className="font-medium text-gray-300/80 transition-colors duration-200 hover:text-white focus-visible:text-white"
             >
-              {contactEmail}
+              {CONTACT_EMAIL}
             </a>
           </div>
 
@@ -114,7 +96,7 @@ const Footer = () => {
 
           <a
             href="#hero"
-            onClick={scrollToTop}
+            onClick={(event) => scrollToSection(event, '#hero')}
             className="inline-flex min-h-10 w-fit items-center rounded-full border border-white/10 bg-black/20 px-3.5 text-xs font-semibold tracking-[0.08em] text-gray-300 transition-colors duration-200 hover:border-indigo-400/45 hover:bg-indigo-500/10 hover:text-white focus-visible:border-indigo-400/65 focus-visible:text-white md:order-3 md:justify-self-end"
             aria-label={t('footer.backToTop')}
           >
