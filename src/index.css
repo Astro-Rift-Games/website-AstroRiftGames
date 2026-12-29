@@ -13,6 +13,8 @@
   --color-accent-hover: #7c52ea;
   --color-muted: #b4b0c4;
 
+  --wide-container: 110rem;
+
   color-scheme: dark;
   color: #f2f1f7;
   background: var(--color-surface);

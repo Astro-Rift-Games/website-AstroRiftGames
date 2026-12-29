@@ -74,40 +74,27 @@ main {
 }
 
 @media (min-width: 1024px) {
+  /* Copy and footage form one centered block, with the full frame visible. */
   .hero {
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
     align-items: center;
-    min-height: min(calc(100vh - 68px), 820px);
-    overflow: hidden;
+    gap: clamp(2rem, 3.5vw, 4rem);
+    width: min(var(--wide-container), 100% - 4rem);
+    min-height: min(calc(100svh - 68px), 52rem);
+    margin: 0 auto;
+    padding: 2.5rem 0;
   }
 
   .hero-media {
-    position: absolute;
-    inset: 0 0 0 36%;
-  }
-
-  .hero-media__video {
-    height: 100%;
-    aspect-ratio: auto;
-  }
-
-  /* Blends the footage into the page so the copy never sits on top of gameplay. */
-  .hero-media::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, var(--color-surface) 0%, rgba(10, 9, 18, 0.9) 16%, transparent 48%);
-    pointer-events: none;
+    order: 1;
+    overflow: hidden;
+    border-radius: 10px;
   }
 
   .hero__content {
-    width: 100%;
-    padding: 3rem 2rem;
-    pointer-events: none;
-  }
-
-  .hero__content a {
-    pointer-events: auto;
+    margin: 0;
+    padding: 0;
   }
 }
 
@@ -236,7 +223,7 @@ main {
 }
 
 .site-nav__inner {
-  width: min(1180px, calc(100% - 32px));
+  width: min(var(--wide-container), 100% - 4rem);
   height: 68px;
   margin: 0 auto;
   display: grid;
