@@ -2,7 +2,7 @@
 
 @theme {
   --font-sans: 'Barlow', system-ui, sans-serif;
-  --font-display: 'Orbitron', 'Barlow', sans-serif;
+  --font-display: 'Chakra Petch', 'Barlow', sans-serif;
 }
 
 :root {
@@ -34,6 +34,7 @@
 
   h1, h2, h3, h4 {
     font-family: var(--font-display);
+    letter-spacing: -0.01em;
     text-wrap: balance;
   }
 }

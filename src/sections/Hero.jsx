@@ -73,7 +73,7 @@ const Hero = () => {
           className="mb-7 h-auto w-full max-w-[17rem] sm:max-w-[22rem] 2xl:max-w-[26rem]"
         />
 
-        <p className="font-display text-[1.6rem] font-bold leading-tight text-white md:text-[2.5rem] lg:text-[clamp(2rem,2.6vw,4rem)]">
+        <p className="font-display text-[2rem] font-bold leading-[1.1] tracking-[-0.01em] text-white md:text-[2.75rem] lg:text-[clamp(2.2rem,3.1vw,4.6rem)]">
           <span className="block text-balance">{t('hero.headlineLine1')}</span>
           <span className="block text-balance">{t('hero.headlineLine2')}</span>
         </p>
