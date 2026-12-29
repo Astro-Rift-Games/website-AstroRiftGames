@@ -3,9 +3,9 @@ import { useEffect, useRef, useState } from 'react';
 const SectionReveal = ({
   children,
   delay = 0,
-  threshold = 0.1,
+  threshold = 0.05,
   rootMargin = '0px 0px -8% 0px',
-  once = false,
+  once = true,
   className = '',
 }) => {
   const [isRevealed, setIsRevealed] = useState(false);
