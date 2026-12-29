@@ -77,13 +77,13 @@ main {
   .hero {
     display: flex;
     align-items: center;
-    min-height: min(calc(100vh - 68px), 820px);
+    min-height: calc(100svh - 68px);
     overflow: hidden;
   }
 
   .hero-media {
     position: absolute;
-    inset: 0 0 0 36%;
+    inset: 0 0 0 26%;
   }
 
   .hero-media__video {
@@ -91,18 +91,21 @@ main {
     aspect-ratio: auto;
   }
 
-  /* Blends the footage into the page so the copy never sits on top of gameplay. */
+  /* Dissolves the footage into the page behind the copy and into the next section. */
   .hero-media::after {
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(90deg, var(--color-surface) 0%, rgba(10, 9, 18, 0.9) 16%, transparent 48%);
+    background:
+      linear-gradient(0deg, var(--color-surface) 0%, transparent 14%),
+      linear-gradient(90deg, var(--color-surface) 0%, rgba(10, 9, 18, 0.88) 18%, rgba(10, 9, 18, 0.6) 34%, transparent 52%);
     pointer-events: none;
   }
 
   .hero__content {
-    width: 100%;
-    padding: 3rem 2rem;
+    width: var(--wide-container);
+    max-width: none;
+    padding: 3rem 0;
     pointer-events: none;
   }
 
@@ -236,7 +239,7 @@ main {
 }
 
 .site-nav__inner {
-  width: min(1180px, calc(100% - 32px));
+  width: var(--wide-container);
   height: 68px;
   margin: 0 auto;
   display: grid;

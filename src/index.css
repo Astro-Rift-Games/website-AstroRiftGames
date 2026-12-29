@@ -13,6 +13,9 @@
   --color-accent-hover: #7c52ea;
   --color-muted: #b4b0c4;
 
+  /* Grows with the viewport so the hero keeps its proportions on wide screens. */
+  --wide-container: min(100% - 4rem, max(72rem, 80vw));
+
   color-scheme: dark;
   color: #f2f1f7;
   background: var(--color-surface);
