@@ -74,27 +74,43 @@ main {
 }
 
 @media (min-width: 1024px) {
-  /* Copy and footage form one centered block, with the full frame visible. */
   .hero {
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+    display: flex;
     align-items: center;
-    gap: clamp(2rem, 3.5vw, 4rem);
-    width: min(var(--wide-container), 100% - 4rem);
-    min-height: min(calc(100svh - 68px), 52rem);
-    margin: 0 auto;
-    padding: 2.5rem 0;
+    min-height: calc(100svh - 68px);
+    overflow: hidden;
   }
 
   .hero-media {
-    order: 1;
-    overflow: hidden;
-    border-radius: 10px;
+    position: absolute;
+    inset: 0 0 0 26%;
+  }
+
+  .hero-media__video {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  /* Dissolves the footage into the page behind the copy and into the next section. */
+  .hero-media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(0deg, var(--color-surface) 0%, transparent 14%),
+      linear-gradient(90deg, var(--color-surface) 0%, rgba(10, 9, 18, 0.88) 18%, rgba(10, 9, 18, 0.6) 34%, transparent 52%);
+    pointer-events: none;
   }
 
   .hero__content {
-    margin: 0;
-    padding: 0;
+    width: var(--wide-container);
+    max-width: none;
+    padding: 3rem 0;
+    pointer-events: none;
+  }
+
+  .hero__content a {
+    pointer-events: auto;
   }
 }
 
@@ -223,7 +239,7 @@ main {
 }
 
 .site-nav__inner {
-  width: min(var(--wide-container), 100% - 4rem);
+  width: var(--wide-container);
   height: 68px;
   margin: 0 auto;
   display: grid;
