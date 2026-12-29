@@ -70,12 +70,12 @@ const Hero = () => {
         <img
           src={heroBanner}
           alt=""
-          className="mb-7 h-auto w-full max-w-[17rem] sm:max-w-[22rem] 2xl:max-w-[26rem]"
+          className="mb-8 h-auto w-full max-w-[32rem] lg:max-w-none 2xl:mb-10"
         />
 
-        <p className="font-display text-[1.6rem] font-bold leading-tight text-white md:text-[2.5rem] lg:max-w-[12em] lg:text-[clamp(2rem,2.6vw,4rem)]">
-          <span className="block">{t('hero.headlineLine1')}</span>
-          <span className="block">{t('hero.headlineLine2')}</span>
+        <p className="font-display text-[1.6rem] font-bold leading-tight tracking-[-0.01em] text-white md:text-4xl lg:text-[clamp(1.75rem,2.1vw,3.25rem)]">
+          <span className="block text-balance">{t('hero.headlineLine1')}</span>
+          <span className="block text-balance">{t('hero.headlineLine2')}</span>
         </p>
 
         <p className="mt-5 max-w-md text-lg leading-8 text-gray-200 2xl:max-w-lg 2xl:text-xl 2xl:leading-9">

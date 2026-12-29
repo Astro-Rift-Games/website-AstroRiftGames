@@ -75,6 +75,8 @@ main {
 
 @media (min-width: 1024px) {
   .hero {
+    /* The copy stays left of this line and the footage stays right of it. */
+    --hero-split: 42%;
     display: flex;
     align-items: center;
     min-height: calc(100svh - 68px);
@@ -83,34 +85,32 @@ main {
 
   .hero-media {
     position: absolute;
-    inset: 0 0 0 26%;
+    inset: 0 0 0 var(--hero-split);
   }
 
   .hero-media__video {
     height: 100%;
     aspect-ratio: auto;
+    object-position: 80% 50%;
   }
 
-  /* Dissolves the footage into the page behind the copy and into the next section. */
+  /* Dissolves the footage into the page beside the copy and into the next section. */
   .hero-media::after {
     content: '';
     position: absolute;
     inset: 0;
     background:
       linear-gradient(0deg, var(--color-surface) 0%, transparent 14%),
-      linear-gradient(90deg, var(--color-surface) 0%, rgba(10, 9, 18, 0.88) 18%, rgba(10, 9, 18, 0.6) 34%, transparent 52%);
+      linear-gradient(90deg, var(--color-surface) 0%, rgba(10, 9, 18, 0.55) 12%, transparent 28%);
     pointer-events: none;
   }
 
   .hero__content {
-    width: var(--wide-container);
+    --hero-margin: calc((100% - var(--wide-container)) / 2);
+    width: calc(var(--hero-split) - var(--hero-margin) - 1.5rem);
     max-width: none;
+    margin: 0 0 0 var(--hero-margin);
     padding: 3rem 0;
-    pointer-events: none;
-  }
-
-  .hero__content a {
-    pointer-events: auto;
   }
 }
 

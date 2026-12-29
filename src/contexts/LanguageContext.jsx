@@ -28,9 +28,9 @@ const translations = {
       switchLanguage: "ES / EN: cambiar a inglés"
     },
     hero: {
-      headlineLine1: "Juegos originales.",
-      headlineLine2: "Experiencias interactivas.",
-      supportingText: "Creamos juegos para jugadores y experiencias a medida para marcas, estudios y equipos.",
+      headlineLine1: "Hacemos juegos.",
+      headlineLine2: "Los nuestros y el tuyo.",
+      supportingText: "Desarrollamos juegos originales y proyectos a medida para marcas, estudios y equipos.",
       viewGames: "Ver juegos",
       viewServices: "Ver servicios",
       latestReleaseLabel: "Último lanzamiento:",
@@ -169,9 +169,9 @@ const translations = {
       switchLanguage: "ES / EN: switch to Spanish"
     },
     hero: {
-      headlineLine1: "Original games.",
-      headlineLine2: "Custom interactive experiences.",
-      supportingText: "We create games for players and interactive projects for brands, studios and teams.",
+      headlineLine1: "We make games.",
+      headlineLine2: "Ours and yours.",
+      supportingText: "We develop original games and custom projects for brands, studios and teams.",
       viewGames: "View Games",
       viewServices: "View Services",
       latestReleaseLabel: "Latest release:",
