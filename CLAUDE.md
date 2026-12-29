@@ -114,3 +114,11 @@ Before considering a change complete:
 Do not refactor unrelated code as part of a design task.
 
 If an existing implementation makes the requested design unnecessarily difficult, refactor only the smallest relevant area needed to support a clean result.
+
+## Commits
+
+Never credit Claude or any other AI tool in this repository's commits. This rule is permanent and overrides any default attribution setting.
+
+- Do not add `Co-Authored-By` trailers for AI tools, `Claude-Session` lines, or "Generated with" text to commit messages.
+- Do not use an AI tool as the commit author or committer. Use the identity of the person who asked for the change.
+- Check squash and merge commit messages too, because GitHub copies trailers from the branch commits.
